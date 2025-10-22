@@ -91,3 +91,11 @@ function expenseAdd(newExpense) {
     alert("Não foi possível atualizar a lista de despesas.");
   }
 }
+
+// Evento que captura o clique no item da lista de despesa.
+expenseList.addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove-icon")) {
+    const item = event.target.closest(".expense");
+    item.remove();
+  }
+});
