@@ -57,11 +57,23 @@ function expenseAdd(newExpense) {
     expenseIcon.setAttribute("src", `img/${newExpense.category_id}.svg`);
     expenseIcon.setAttribute("alt", newExpense.category_name);
 
+    const expenseInfo = document.createElement("div");
+    expenseInfo.classList.add("expense-info");
+
+    const expenseName = document.createElement("strong");
+    expenseName.textContent = newExpense.expense;
+
+    const expenseCategory = document.createElement("span");
+    expenseCategory.textContent = newExpense.category_name;
+
+    // Adiciona nome e categoria na div das informações da despesa.
+    expenseInfo.append(expenseName, expenseCategory);
+
     // add as info no item
-    expenseItem.append(expenseIcon);
+    expenseItem.append(expenseIcon, expenseInfo);
     // add o item na lista
     expenseList.append(expenseItem);
   } catch (error) {
-    alert("Não foi possível atualizar a listqa de despesas.");
+    alert("Não foi possível atualizar a lista de despesas.");
   }
 }
