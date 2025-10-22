@@ -102,12 +102,15 @@ expenseList.addEventListener("click", (event) => {
     const item = event.target.closest(".expense");
     item.remove();
   }
+
+  updateTotals();
 });
 
 //Atualiza os totais
 function updateTotals() {
   try {
     const items = expenseList.children;
+
     expensesQuantity.textContent = `${items.length} ${
       items.length > 1 ? "despesas" : "despesa"
     } `;
@@ -121,14 +124,15 @@ function updateTotals() {
         .replace(/[^\d,]/g, "")
         .replace(",", ".");
 
+      value = parseFloat(value);
+
       if (isNaN(value)) {
         return alert(
           "Não foi possível calcular o total. O valor não parece ser um número"
         );
       }
 
-      value = parseFloat(value);
-      total += value;
+      total += Number(value);
     }
 
     const symbolBRL = document.createElement("small");
