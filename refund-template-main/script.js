@@ -1,10 +1,10 @@
+const form = document.querySelector("form");
 const amount = document.getElementById("amount");
 const expense = document.getElementById("expense");
 const category = document.getElementById("category");
 
 const expenseList = document.querySelector("ul");
-
-const form = document.querySelector("form");
+const expensesQuantity = document.querySelector("aside header p span");
 
 // captura o evento de input para formatar o valor
 
@@ -47,6 +47,7 @@ form.onsubmit = (event) => {
   expenseAdd(newExpense);
 };
 
+//Adiciona um novo item na lista
 function expenseAdd(newExpense) {
   try {
     // cria o elemento para adicionar na lista.
@@ -87,7 +88,9 @@ function expenseAdd(newExpense) {
 
     // add o item na lista.
     expenseList.append(expenseItem);
-  } catch (error) {
+
+    updateTotals();
+  } catch (err) {
     alert("Não foi possível atualizar a lista de despesas.");
   }
 }
@@ -99,3 +102,15 @@ expenseList.addEventListener("click", (event) => {
     item.remove();
   }
 });
+
+//Atualiza os totais
+function updateTotals() {
+  try {
+    const items = expenseList.children;
+    expensesQuantity.textContent = `${items.length} ${
+      items.length > 1 ? "despesas" : "despesa"
+    } `;
+  } catch (err) {
+    alert("Não foi possível atualizar os totais.");
+  }
+}
