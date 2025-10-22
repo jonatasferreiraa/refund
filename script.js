@@ -5,6 +5,7 @@ const category = document.getElementById("category");
 
 const expenseList = document.querySelector("ul");
 const expensesQuantity = document.querySelector("aside header p span");
+const expensesTotal = document.querySelector("aside header h2");
 
 // captura o evento de input para formatar o valor
 
@@ -110,6 +111,27 @@ function updateTotals() {
     expensesQuantity.textContent = `${items.length} ${
       items.length > 1 ? "despesas" : "despesa"
     } `;
+
+    let total = 0;
+
+    for (let item = 0; item < items.length; item++) {
+      const itemAmount = items[item].querySelector(".expense-amount");
+
+      let value = itemAmount.textContent
+        .replace(/[^\d,]/g, "")
+        .replace(",", ".");
+
+      if (isNaN(value)) {
+        return alert(
+          "Não foi possível calcular o total. O valor não parece ser um número"
+        );
+      }
+
+      value = parseFloat(value);
+      total += value;
+    }
+
+    expensesTotal.textContent = total;
   } catch (err) {
     alert("Não foi possível atualizar os totais.");
   }
