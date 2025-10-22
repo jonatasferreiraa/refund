@@ -91,6 +91,8 @@ function expenseAdd(newExpense) {
     expenseList.append(expenseItem);
 
     updateTotals();
+
+    clearForm();
   } catch (err) {
     alert("Não foi possível atualizar a lista de despesas.");
   }
@@ -146,4 +148,12 @@ function updateTotals() {
   } catch (err) {
     alert("Não foi possível atualizar os totais.");
   }
+}
+
+function clearForm() {
+  expense.value = "";
+  category.value = "";
+  amount.value = "";
+
+  expense.focus();
 }
