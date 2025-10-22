@@ -131,7 +131,14 @@ function updateTotals() {
       total += value;
     }
 
-    expensesTotal.textContent = total;
+    const symbolBRL = document.createElement("small");
+    symbolBRL.textContent = "R$";
+
+    total = formatCurrencyBRL(total).toUpperCase().replace("R$", "");
+
+    expensesTotal.innerHTML = "";
+
+    expensesTotal.append(symbolBRL, total);
   } catch (err) {
     alert("Não foi possível atualizar os totais.");
   }
